@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QEO CARD - Professional Digital Business Card Generator</title>
+    <meta name="description" content="Create stunning digital business cards with QR codes. Professional vCard generator with customizable templates and modern designs.">
+    <meta name="keywords" content="digital business card, vcard, qr code, business card generator, professional card, digital card, electronic business card">
+    <link rel="canonical" href="https://qeo.qzz.io">
+    <meta property="og:title" content="QEO CARD - Professional Digital Business Card Generator">
+    <meta property="og:description" content="Create stunning digital business cards with QR codes. Professional vCard generator with customizable templates.">
+    <meta property="og:url" content="https://qeo.qzz.io">
+    <meta property="og:type" content="website">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .form-section {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .preview-section {
+            background: rgba(0,0,0,0.8);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+        
+        .color-input {
+            width: 60px !important;
+            height: 50px;
+            border: none !important;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .file-input {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            cursor: pointer;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .file-input:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.3);
+        }
+        
+        .file-input input {
+            position: absolute;
+            left: -9999px;
+        }
+        
+        .template-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .template-option {
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            background: white;
+        }
+        
+        .template-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .template-option.active {
+            border-color: #667eea;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .card-size-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .size-option {
+            padding: 10px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 12px;
+            background: white;
+        }
+        
+        .size-option:hover {
+            border-color: #667eea;
+        }
+        
+        .size-option.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        .vcard-preview {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 0 auto 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            aspect-ratio: 90/54;
+            width: 360px;
+            height: 216px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .vcard-modern {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .vcard-professional {
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .vcard-elegant {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 100%);
+            color: white;
+        }
+        
+        .vcard-minimal {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            color: #333;
+        }
+        
+        .profile-section {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .profile-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #666;
+            overflow: hidden;
+        }
+        
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .contact-info {
+            text-align: left;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .contact-item {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+        
+        .contact-item span:first-child {
+            font-size: 14px;
+            width: 16px;
+        }
+        
+        .qr-section {
+            text-align: center;
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+        }
+        
+        .qr-code {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .generate-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255,107,107,0.3);
+        }
+        
+        .download-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.3);
+        }
+        
+        @media (max-width: 1200px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .vcard-preview {
+                width: 320px;
+                height: 192px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .vcard-preview {
+                width: 340px;
+                height: 204px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header p {
+                font-size: 1.1rem;
+            }
+            
+            .template-selector {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .card-size-selector {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .vcard-preview {
+                width: 300px;
+                height: 180px;
+                padding: 15px;
+            }
+            
+            .qr-code {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .profile-image {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+            
+            .contact-item {
+                font-size: 11px;
+                margin-bottom: 4px;
+            }
+            
+            #previewName {
+                font-size: 16px !important;
+                margin-bottom: 5px !important;
+            }
+            
+            #previewTitle, #previewCompany {
+                font-size: 12px !important;
+                margin-bottom: 3px !important;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 8px;
+            }
+            
+            .header {
+                padding: 30px 0;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .form-section, .preview-section {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            .vcard-preview {
+                width: 270px;
+                height: 162px;
+                padding: 12px;
+            }
+            
+            .qr-code {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .profile-image {
+                width: 35px;
+                height: 35px;
+                font-size: 12px;
+            }
+            
+            .contact-item {
+                font-size: 10px;
+                margin-bottom: 3px;
+            }
+            
+            #previewName {
+                font-size: 14px !important;
+            }
+            
+            #previewTitle, #previewCompany {
+                font-size: 11px !important;
+            }
+            
+            .template-selector,
+            .card-size-selector {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .qr-customization {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 390px) {
+            .vcard-preview {
+                width: 240px;
+                height: 144px;
+                padding: 10px;
+            }
+            
+            .qr-code {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .profile-image {
+                width: 30px;
+                height: 30px;
+                font-size: 10px;
+            }
+            
+            .contact-item {
+                font-size: 9px;
+                margin-bottom: 2px;
+            }
+            
+            #previewName {
+                font-size: 12px !important;
+            }
+            
+            #previewTitle, #previewCompany {
+                font-size: 10px !important;
+            }
+        }
+        
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1400px;
+            }
+            
+            .vcard-preview {
+                width: 400px;
+                height: 240px;
+                padding: 25px;
+            }
+            
+            .qr-code {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .profile-image {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .contact-item {
+                font-size: 13px;
+            }
+            
+            #previewName {
+                font-size: 20px !important;
+            }
+            
+            #previewTitle, #previewCompany {
+                font-size: 15px !important;
+            }
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+        
+        .qr-customization {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <img src="logo.png" alt="QEO CARD Logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.parentNode.innerHTML='<span style=\'color:#667eea;font-size:24px;font-weight:bold;\'>QEO</span>'">
+            </div>
+            <h1>QEO CARD</h1>
+            <p>Create Professional Digital Business Cards with QR Codes</p>
+        </header>
+
+        <main class="main-content">
+            <section class="form-section">
+                <h2 class="section-title">Card Information</h2>
+                
+                <div class="template-selector">
+                    <div class="template-option active" data-template="modern">
+                        <strong>Modern</strong>
+                    </div>
+                    <div class="template-option" data-template="professional">
+                        <strong>Professional</strong>
+                    </div>
+                    <div class="template-option" data-template="elegant">
+                        <strong>Elegant</strong>
+                    </div>
+                    <div class="template-option" data-template="minimal">
+                        <strong>Minimal</strong>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Card Size</label>
+                    <div class="card-size-selector">
+                        <div class="size-option active" data-size="international">
+                            <strong>International</strong><br>
+                            <small>90×54mm</small>
+                        </div>
+                        <div class="size-option" data-size="us">
+                            <strong>US/Canada</strong><br>
+                            <small>89×51mm</small>
+                        </div>
+                        <div class="size-option" data-size="japan">
+                            <strong>Japan</strong><br>
+                            <small>91×55mm</small>
+                        </div>
+                        <div class="size-option" data-size="europe">
+                            <strong>Europe</strong><br>
+                            <small>85×55mm</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name / Company Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your name or company name">
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Job Title / Position</label>
+                    <input type="text" id="title" placeholder="Enter your job title">
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" placeholder="Enter company name">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Website</label>
+                    <input type="url" id="website" placeholder="https://example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileImage">Profile Image / Logo (Max 1MB)</label>
+                    <label class="file-input">
+                        <input type="file" id="profileImage" accept="image/*">
+                        Choose Image
+                    </label>
+                </div>
+
+                <h3 class="section-title">QR Code Customization</h3>
+                
+                <div class="qr-customization">
+                    <div class="form-group">
+                        <label for="qrColor">QR Color</label>
+                        <input type="color" id="qrColor" class="color-input" value="#000000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="qrBgColor">Background</label>
+                        <input type="color" id="qrBgColor" class="color-input" value="#ffffff">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="qrStyle">Dot Style</label>
+                        <select id="qrStyle">
+                            <option value="square">Square</option>
+                            <option value="rounded">Rounded</option>
+                            <option value="dots">Dots</option>
+                            <option value="classy">Classy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="qrLogo">QR Logo (Max 1MB)</label>
+                    <label class="file-input">
+                        <input type="file" id="qrLogo" accept="image/*">
+                        Choose Logo
+                    </label>
+                </div>
+
+                <button class="generate-btn" onclick="generateCard()">Generate Digital Card</button>
+            </section>
+
+            <section class="preview-section">
+                <h2 class="section-title" style="color: white;">Card Preview</h2>
+                
+                <div class="vcard-preview vcard-modern" id="cardPreview">
+                    <div class="profile-section">
+                        <div class="profile-image" id="previewImage">👤</div>
+                        <h2 id="previewName" style="font-size: 18px; margin-bottom: 5px; font-weight: 600;">Your Name</h2>
+                        <p id="previewTitle" style="font-size: 14px; margin-bottom: 3px; opacity: 0.9;">Your Title</p>
+                        <p id="previewCompany" style="font-size: 13px; margin-bottom: 0; opacity: 0.8;">Your Company</p>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item" id="previewPhone">
+                            <span>📞</span> <span>Phone will appear here</span>
+                        </div>
+                        <div class="contact-item" id="previewEmail">
+                            <span>✉️</span> <span>Email will appear here</span>
+                        </div>
+                        <div class="contact-item" id="previewWebsite">
+                            <span>🌐</span> <span>Website will appear here</span>
+                        </div>
+                        <div class="contact-item" id="previewAddress">
+                            <span>📍</span> <span>Address will appear here</span>
+                        </div>
+                    </div>
+                    
+                    <div class="qr-section">
+                        <div class="qr-code" id="qrCodeContainer"></div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="download-btn" onclick="downloadCard('png')">Download PNG</button>
+                    <button class="download-btn" onclick="downloadCard('pdf')">Download PDF</button>
+                    <button class="download-btn" onclick="downloadVCard()">Download vCard</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script>
+        let qrCode;
+        let currentTemplate = 'modern';
+        let currentSize = 'international';
+        
+        // Initialize QR Code with error handling
+        function initQRCode() {
+            try {
+                if (typeof QRCodeStyling !== 'undefined') {
+                    qrCode = new QRCodeStyling({
+                        width: 80,
+                        height: 80,
+                        type: "svg",
+                        data: "https://qeo.qzz.io",
+                        dotsOptions: {
+                            color: "#000000",
+                            type: "square"
+                        },
+                        backgroundOptions: {
+                            color: "#ffffff",
+                        },
+                        imageOptions: {
+                            crossOrigin: "anonymous",
+                            margin: 3
+                        }
+                    });
+                    
+                    const qrContainer = document.getElementById("qrCodeContainer");
+                    if (qrContainer) {
+                        qrContainer.innerHTML = '';
+                        qrCode.append(qrContainer);
+                    }
+                } else {
+                    console.warn('QRCodeStyling library not loaded yet, retrying...');
+                    setTimeout(initQRCode, 500);
+                }
+            } catch (error) {
+                console.error('Error initializing QR code:', error);
+            }
+        }
+        
+        // Template selector
+        document.querySelectorAll('.template-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.template-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                currentTemplate = this.dataset.template;
+                updateCardPreview();
+            });
+        });
+        
+        // Size selector
+        document.querySelectorAll('.size-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.size-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                currentSize = this.dataset.size;
+                updateCardSize();
+            });
+        });
+        
+        // Update card size based on standard business card dimensions with responsive handling
+        function updateCardSize() {
+            const preview = document.getElementById('cardPreview');
+            if (!preview) return;
+            
+            const screenWidth = window.innerWidth;
+            let scaleFactor = 1;
+            
+            if (screenWidth <= 390) scaleFactor = 0.67;
+            else if (screenWidth <= 576) scaleFactor = 0.75;
+            else if (screenWidth <= 768) scaleFactor = 0.83;
+            else if (screenWidth <= 992) scaleFactor = 0.94;
+            else if (screenWidth <= 1200) scaleFactor = 0.89;
+            else if (screenWidth >= 1400) scaleFactor = 1.11;
+            
+            const sizes = {
+                international: { baseWidth: 360, baseHeight: 216, ratio: '90/54' }, // 90×54mm
+                us: { baseWidth: 356, baseHeight: 204, ratio: '89/51' }, // 89×51mm (3.5×2 inch)
+                japan: { baseWidth: 364, baseHeight: 220, ratio: '91/55' }, // 91×55mm
+                europe: { baseWidth: 340, baseHeight: 220, ratio: '85/55' } // 85×55mm
+            };
+            
+            const size = sizes[currentSize];
+            const width = Math.round(size.baseWidth * scaleFactor);
+            const height = Math.round(size.baseHeight * scaleFactor);
+            
+            preview.style.width = width + 'px';
+            preview.style.height = height + 'px';
+            preview.style.aspectRatio = size.ratio;
+            
+            // Update QR code size based on card size
+            const qrSize = Math.max(45, Math.round(width * 0.2));
+            updateQRSize(qrSize);
+        }
+        
+        // Update QR code size
+        function updateQRSize(size) {
+            if (qrCode) {
+                try {
+                    qrCode.update({
+                        width: size,
+                        height: size
+                    });
+                } catch (error) {
+                    console.warn('Error updating QR size:', error);
+                }
+            }
+        }
+        
+        // Update card preview
+        function updateCardPreview() {
+            const preview = document.getElementById('cardPreview');
+            preview.className = `vcard-preview vcard-${currentTemplate}`;
+        }
+        
+        // Form input listeners with null checking
+        const formElements = {
+            fullName: 'previewName',
+            title: 'previewTitle', 
+            company: 'previewCompany',
+            phone: 'previewPhone',
+            email: 'previewEmail',
+            website: 'previewWebsite',
+            address: 'previewAddress'
+        };
+        
+        Object.entries(formElements).forEach(([inputId, previewId]) => {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            
+            if (input && preview) {
+                input.addEventListener('input', function() {
+                    if (inputId === 'phone') {
+                        preview.innerHTML = `<span>📞</span> <span>${this.value || 'Phone will appear here'}</span>`;
+                    } else if (inputId === 'email') {
+                        preview.innerHTML = `<span>✉️</span> <span>${this.value || 'Email will appear here'}</span>`;
+                    } else if (inputId === 'website') {
+                        preview.innerHTML = `<span>🌐</span> <span>${this.value || 'Website will appear here'}</span>`;
+                    } else if (inputId === 'address') {
+                        preview.innerHTML = `<span>📍</span> <span>${this.value || 'Address will appear here'}</span>`;
+                    } else {
+                        preview.textContent = this.value || preview.getAttribute('data-default') || `Your ${inputId.charAt(0).toUpperCase() + inputId.slice(1)}`;
+                    }
+                });
+            }
+        });
+        
+        // Profile image upload with error handling
+        document.getElementById('profileImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.size <= 1024 * 1024) { // 1MB limit
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const previewImage = document.getElementById('previewImage');
+                    if (previewImage) {
+                        previewImage.innerHTML = `<img src="${e.target.result}" alt="Profile" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+                    }
+                };
+                reader.readAsDataURL(file);
+            } else if (file) {
+                alert('File size must be less than 1MB');
+            }
+        });
+        
+        // QR Code customization
+        document.getElementById('qrColor').addEventListener('input', function() {
+            updateQRCode();
+        });
+        
+        document.getElementById('qrBgColor').addEventListener('input', function() {
+            updateQRCode();
+        });
+        
+        document.getElementById('qrStyle').addEventListener('change', function() {
+            updateQRCode();
+        });
+        
+        document.getElementById('qrLogo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.size <= 1024 * 1024) { // 1MB limit
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    updateQRCode(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                alert('File size must be less than 1MB');
+            }
+        });
+        
+        // Update QR Code with error handling
+        function updateQRCode(logoImage = null) {
+            if (!qrCode) {
+                console.warn('QR Code not initialized yet');
+                return;
+            }
+            
+            try {
+                const qrOptions = {
+                    width: 80,
+                    height: 80,
+                    type: "svg",
+                    data: generateVCardData(),
+                    dotsOptions: {
+                        color: document.getElementById('qrColor').value,
+                        type: document.getElementById('qrStyle').value
+                    },
+                    backgroundOptions: {
+                        color: document.getElementById('qrBgColor').value,
+                    }
+                };
+                
+                if (logoImage) {
+                    qrOptions.image = logoImage;
+                    qrOptions.imageOptions = {
+                        crossOrigin: "anonymous",
+                        margin: 3
+                    };
+                }
+                
+                qrCode.update(qrOptions);
+            } catch (error) {
+                console.error('Error updating QR code:', error);
+            }
+        }
+        
+        // Generate vCard data
+        function generateVCardData() {
+            const name = document.getElementById('fullName').value;
+            const title = document.getElementById('title').value;
+            const company = document.getElementById('company').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const website = document.getElementById('website').value;
+            const address = document.getElementById('address').value;
+            
+            return `BEGIN:VCARD
+VERSION:3.0
+FN:${name}
+ORG:${company}
+TITLE:${title}
+TEL:${phone}
+EMAIL:${email}
+URL:${website}
+ADR:;;${address};;;;
+END:VCARD`;
+        }
+        
+        // Generate card
+        function generateCard() {
+            updateQRCode();
+            alert('Digital card generated successfully! You can now download it using the buttons below.');
+        }
+        
+        // Download functions
+        function downloadCard(format) {
+            const card = document.getElementById('cardPreview');
+            
+            if (format === 'png') {
+                html2canvas(card, {
+                    backgroundColor: null,
+                    scale: 2
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'qeo-card.png';
+                    link.href = canvas.toDataURL();
+                    link.click();
+                });
+            } else if (format === 'pdf') {
+                html2canvas(card, {
+                    backgroundColor: null,
+                    scale: 2
+                }).then(canvas => {
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('l', 'mm', 'a4');
+                    const imgData = canvas.toDataURL('image/png');
+                    pdf.addImage(imgData, 'PNG', 10, 10, 100, 60);
+                    pdf.save('qeo-card.pdf');
+                });
+            }
+        }
+        
+        function downloadVCard() {
+            const vCardData = generateVCardData();
+            const blob = new Blob([vCardData], { type: 'text/vcard' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'contact.vcf';
+            link.click();
+        }
+        
+        // Initialize with proper error handling and responsive updates
+        function initializeApp() {
+            initQRCode();
+            updateCardSize();
+            
+            // Add resize listener for responsive updates
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    updateCardSize();
+                }, 250);
+            });
+        }
+        
+        // Multiple initialization points for reliability
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+        
+        window.addEventListener('load', function() {
+            setTimeout(initializeApp, 100);
+        });
+        
+        // Fallback initialization
+        setTimeout(function() {
+            if (!qrCode) {
+                initializeApp();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
